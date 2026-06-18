@@ -1,0 +1,106 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+const quoteSchema = z.object({
+  full_name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(255),
+  phone: z.string().trim().min(6).max(30),
+  suburb: z.string().trim().max(100).optional().or(z.literal("")),
+  service_type: z.string().trim().min(2).max(80),
+  property_type: z.string().trim().max(50).optional().or(z.literal("")),
+  message: z.string().trim().max(2000).optional().or(z.literal("")),
+});
+
+export type QuoteInput = z.infer<typeof quoteSchema>;
+
+const BUSINESS_NAME = "Initial Air Pty Ltd";
+
+function buildEmailHtml(data: QuoteInput) {
+  const row = (label: string, value?: string) =>
+    value
+      ? `<tr><td style="padding:8px 12px;background:#f8fafc;font-weight:600;color:#0f172a;width:160px;">${label}</td><td style="padding:8px 12px;color:#0f172a;">${value.replace(/</g, "&lt;")}</td></tr>`
+      : "";
+  return `
+  <div style="font-family:Inter,Arial,sans-serif;background:#f1f5f9;padding:24px;">
+    <div style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;">
+      <div style="background:#0b1f3a;color:#fff;padding:20px 24px;">
+        <h2 style="margin:0;font-size:18px;">New Quote Request — ${BUSINESS_NAME}</h2>
+      </div>
+      <div style="padding:8px 12px;">
+        <table style="width:100%;border-collapse:collapse;font-size:14px;">
+          ${row("Name", data.full_name)}
+          ${row("Email", data.email)}
+          ${row("Phone", data.phone)}
+          ${row("Suburb", data.suburb || undefined)}
+          ${row("Service", data.service_type)}
+          ${row("Property", data.property_type || undefined)}
+          ${row("Message", data.message || undefined)}
+        </table>
+      </div>
+      <div style="padding:16px 24px;background:#f8fafc;color:#64748b;font-size:12px;">
+        Submitted via initialair.com.au
+      </div>
+    </div>
+  </div>`;
+}
+
+async function sendNotificationEmail(data: QuoteInput): Promise<boolean> {
+  const lovableKey = process.env.LOVABLE_API_KEY;
+  const resendKey = process.env.RESEND_API_KEY;
+  const toEmail = process.env.QUOTE_NOTIFICATION_EMAIL;
+  const fromEmail = process.env.QUOTE_FROM_EMAIL || "onboarding@resend.dev";
+
+  if (!lovableKey || !resendKey || !toEmail) {
+    console.warn("[quote] Email skipped — connect Resend and set QUOTE_NOTIFICATION_EMAIL");
+    return false;
+  }
+
+  const res = await fetch("https://connector-gateway.lovable.dev/resend/emails", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${lovableKey}`,
+      "X-Connection-Api-Key": resendKey,
+    },
+    body: JSON.stringify({
+      from: `${BUSINESS_NAME} <${fromEmail}>`,
+      to: [toEmail],
+      reply_to: data.email,
+      subject: `New quote request — ${data.full_name} (${data.service_type})`,
+      html: buildEmailHtml(data),
+    }),
+  });
+
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    console.error("[quote] Resend send failed:", res.status, body);
+    return false;
+  }
+  return true;
+}
+
+export const submitQuote = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => quoteSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const emailSent = await sendNotificationEmail(data);
+
+    const { error } = await supabaseAdmin.from("quote_requests").insert({
+      full_name: data.full_name,
+      email: data.email,
+      phone: data.phone,
+      suburb: data.suburb || null,
+      service_type: data.service_type,
+      property_type: data.property_type || null,
+      message: data.message || null,
+      email_sent: emailSent,
+    });
+
+    if (error) {
+      console.error("[quote] DB insert failed:", error);
+      throw new Error("Could not save your request. Please call us directly.");
+    }
+
+    return { ok: true, emailSent };
+  });

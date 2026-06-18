@@ -1,0 +1,115 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/trust")({
+  head: () => ({
+    meta: [
+      { title: "Trust & Privacy | Initial Air Pty Ltd" },
+      {
+        name: "description",
+        content:
+          "How Initial Air Pty Ltd handles your information when you request an HVAC quote — data collected, who can see it, retention, and contact for privacy requests.",
+      },
+      { property: "og:title", content: "Trust & Privacy | Initial Air Pty Ltd" },
+      {
+        property: "og:description",
+        content:
+          "Plain-English overview of how Initial Air handles quote-form data and the platform controls protecting it.",
+      },
+    ],
+  }),
+  component: TrustPage,
+});
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-10">
+      <h2 className="text-xl font-semibold text-foreground">{title}</h2>
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function TrustPage() {
+  return (
+    <main className="min-h-screen bg-background px-4 py-16">
+      <div className="mx-auto max-w-3xl">
+        <p className="text-sm text-muted-foreground">
+          <Link to="/" className="hover:text-foreground">← Back to home</Link>
+        </p>
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground">
+          Trust &amp; Privacy
+        </h1>
+        <p className="mt-3 text-sm text-muted-foreground">
+          This page is maintained by Initial Air Pty Ltd to answer common questions
+          about how we handle information you share through this website. It is
+          editable content from the business owner and is not an independent
+          certification or audit.
+        </p>
+
+        <Section title="Who runs this site">
+          <p>
+            Initial Air Pty Ltd, an HVAC contractor based at 7 Daisy St, Revesby
+            NSW 2212. Contact: <a className="underline" href="tel:0414881324">0414 881 324</a>.
+          </p>
+        </Section>
+
+        <Section title="What we collect">
+          <p>
+            When you submit the quote form we collect your name, email, phone
+            number, suburb (optional), the type of service you're after, the
+            property type (optional), and any message you include. We collect
+            this only to respond to your quote request.
+          </p>
+          <p>
+            We don't run analytics trackers or advertising pixels on this site.
+          </p>
+        </Section>
+
+        <Section title="Who can see your submission">
+          <p>
+            Quote submissions are stored in a private database and are visible
+            only to Initial Air staff who handle quotes. The public website
+            cannot read submissions back — the form is write-only for visitors.
+          </p>
+        </Section>
+
+        <Section title="How it's protected">
+          <p>
+            The site is served over HTTPS. The database enforces row-level
+            security so the public role can only insert a new quote request and
+            cannot read, edit, or delete existing records. Submissions are
+            validated server-side (required fields, email format, length limits)
+            before they are accepted.
+          </p>
+          <p className="text-xs">
+            These are platform-level controls provided by our hosting and
+            database stack. They are not a substitute for a formal security
+            certification.
+          </p>
+        </Section>
+
+        <Section title="Retention and deletion">
+          <p>
+            We keep quote requests for as long as needed to follow up and for
+            our standard business records. If you'd like your information
+            removed, contact us at the phone number above and we'll delete it.
+          </p>
+        </Section>
+
+        <Section title="Reporting a security issue">
+          <p>
+            If you believe you've found a security problem with this site,
+            please call <a className="underline" href="tel:0414881324">0414 881 324</a> so
+            we can address it.
+          </p>
+        </Section>
+
+        <p className="mt-12 text-xs text-muted-foreground">
+          Last updated: June 2026.
+        </p>
+      </div>
+    </main>
+  );
+}

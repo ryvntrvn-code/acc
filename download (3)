@@ -1,0 +1,460 @@
+import { createFileRoute } from "@tanstack/react-router";
+import {
+  Phone,
+  MapPin,
+  Clock,
+  Star,
+  ShieldCheck,
+  Wrench,
+  Snowflake,
+  Flame,
+  Wind,
+  Sparkles,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
+import heroImg from "@/assets/hero.jpg";
+import { Button } from "@/components/ui/button";
+import { QuoteForm } from "@/components/site/QuoteForm";
+
+const PHONE = "0414 881 324";
+const PHONE_HREF = "tel:0414881324";
+const ADDRESS = "7 Daisy St, Revesby NSW 2212";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Initial Air — AC Installation, Repair & HVAC Sydney | Revesby" },
+      {
+        name: "description",
+        content:
+          "5-star rated HVAC contractor in Revesby, Sydney. Air conditioning installation, repair & maintenance. Heating & ducted systems. Free quotes — call 0414 881 324.",
+      },
+      { property: "og:title", content: "Initial Air — Sydney HVAC & Air Conditioning Experts" },
+      { property: "og:description", content: "5-star rated AC install, repair & service across Sydney. Get a free quote today." },
+      { property: "og:url", content: "/" },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: heroImg },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "HVACBusiness",
+          name: "Initial Air Pty Ltd",
+          image: heroImg,
+          telephone: "+61414881324",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "7 Daisy St",
+            addressLocality: "Revesby",
+            addressRegion: "NSW",
+            postalCode: "2212",
+            addressCountry: "AU",
+          },
+          aggregateRating: { "@type": "AggregateRating", ratingValue: "5.0", reviewCount: "19" },
+          priceRange: "$$",
+          openingHours: "Mo-Fr 07:00-15:00",
+        }),
+      },
+    ],
+  }),
+  component: Home,
+});
+
+function Home() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <TopBar />
+      <Nav />
+      <Hero />
+      <TrustBar />
+      <Services />
+      <WhyUs />
+      <Reviews />
+      <Process />
+      <QuoteSection />
+      <ServiceAreas />
+      <Footer />
+    </div>
+  );
+}
+
+function TopBar() {
+  return (
+    <div className="hidden md:block border-b bg-brand text-brand-foreground/90 text-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-2">
+        <div className="flex items-center gap-6">
+          <span className="flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-cta text-cta" /> 5.0 · 19 Google reviews</span>
+          <span className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" /> Licensed & insured</span>
+        </div>
+        <div className="flex items-center gap-5">
+          <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> Mon–Fri · 7am–3pm</span>
+          <a href={PHONE_HREF} className="flex items-center gap-1.5 font-semibold hover:text-cta"><Phone className="h-3.5 w-3.5" /> {PHONE}</a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Nav() {
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <a href="#top" className="flex items-center gap-2">
+          <div className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-brand-foreground">
+            <Wind className="h-5 w-5" />
+          </div>
+          <div className="leading-tight">
+            <div className="font-display text-lg font-bold">Initial Air</div>
+            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">HVAC · Sydney</div>
+          </div>
+        </a>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="#services" className="hover:text-cta">Services</a>
+          <a href="#why" className="hover:text-cta">Why us</a>
+          <a href="#reviews" className="hover:text-cta">Reviews</a>
+          <a href="#areas" className="hover:text-cta">Areas</a>
+          <a href="#quote" className="hover:text-cta">Quote</a>
+        </nav>
+        <div className="flex items-center gap-2">
+          <a href={PHONE_HREF} className="hidden sm:flex items-center gap-2 text-sm font-semibold">
+            <Phone className="h-4 w-4" /> {PHONE}
+          </a>
+          <Button asChild variant="cta" size="default">
+            <a href="#quote">Free Quote</a>
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden bg-hero text-white">
+      <div className="absolute inset-0 opacity-25 mix-blend-overlay">
+        <img src={heroImg} alt="" className="h-full w-full object-cover" />
+      </div>
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-6 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium backdrop-blur">
+            <Sparkles className="h-3.5 w-3.5 text-cta" />
+            Sydney's 5-star HVAC team · 19 happy reviews
+          </div>
+          <h1 className="mt-5 font-display text-4xl font-bold leading-tight md:text-6xl">
+            Cool homes.<br />
+            <span className="text-cta">Warm winters.</span> Done right.
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-white/85">
+            Initial Air installs, repairs and services air conditioning and heating across
+            Sydney — fast, neat, and built to last. Free quotes, honest pricing.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild variant="cta" size="xl">
+              <a href="#quote">Get My Free Quote <ArrowRight className="ml-1 h-4 w-4" /></a>
+            </Button>
+            <Button asChild variant="hero" size="xl">
+              <a href={PHONE_HREF}><Phone className="mr-1 h-4 w-4" /> Call {PHONE}</a>
+            </Button>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-cta" /> Same-week installs</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-cta" /> Licensed & insured</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-cta" /> 5-year workmanship</span>
+          </div>
+        </div>
+
+        <div className="lg:pl-4">
+          <div className="rounded-3xl border border-white/15 bg-white/[0.06] p-2 backdrop-blur shadow-elev">
+            <img
+              src={heroImg}
+              alt="Initial Air technician installing a split-system air conditioner"
+              width={1600}
+              height={1200}
+              className="aspect-[4/3] w-full rounded-2xl object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TrustBar() {
+  const items = [
+    { k: "5.0★", v: "Google rating" },
+    { k: "19+", v: "Happy customers" },
+    { k: "10+ yrs", v: "Industry experience" },
+    { k: "24/7", v: "Emergency call-outs" },
+  ];
+  return (
+    <section className="border-b bg-secondary/50">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 py-8 sm:grid-cols-4">
+        {items.map((i) => (
+          <div key={i.v} className="text-center">
+            <div className="font-display text-2xl font-bold text-brand md:text-3xl">{i.k}</div>
+            <div className="text-xs uppercase tracking-wider text-muted-foreground">{i.v}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const SERVICES = [
+  { icon: Snowflake, title: "AC Installation", body: "Split-systems, multi-head & ducted units. Tidy installs, all brands.", popular: true },
+  { icon: Wrench, title: "AC Repair", body: "Fast diagnosis on no-cool, leaks, error codes and noisy units." },
+  { icon: Sparkles, title: "AC Maintenance", body: "Annual service & deep cleans to keep your system running efficiently." },
+  { icon: Flame, title: "Heating Installation", body: "Reverse-cycle and ducted heating designed for Sydney winters." },
+  { icon: Wrench, title: "Heating Repair", body: "Get warm again — same-week heating diagnostics & repair." },
+  { icon: Wind, title: "Ducted HVAC", body: "Whole-home ducted air conditioning, zoning and smart controls." },
+];
+
+function Services() {
+  return (
+    <section id="services" className="mx-auto max-w-6xl px-6 py-20">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-sm font-semibold uppercase tracking-wider text-cta">What we do</p>
+        <h2 className="mt-2 text-3xl font-bold md:text-4xl">HVAC services for every Sydney home</h2>
+        <p className="mt-3 text-muted-foreground">
+          From a single split-system to a fully zoned ducted home — Initial Air handles
+          the lot, end-to-end.
+        </p>
+      </div>
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((s) => (
+          <div key={s.title} className="group relative rounded-2xl border bg-card p-6 transition hover:-translate-y-1 hover:shadow-elev">
+            {s.popular && (
+              <span className="absolute right-4 top-4 rounded-full bg-cta/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cta">
+                Popular
+              </span>
+            )}
+            <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand text-brand-foreground">
+              <s.icon className="h-6 w-6" />
+            </div>
+            <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
+            <p className="mt-1.5 text-sm text-muted-foreground">{s.body}</p>
+            <a href="#quote" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand group-hover:text-cta">
+              Get a quote <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function WhyUs() {
+  const items = [
+    { t: "Done once, done right", b: "Neat installs, clean cable runs, properly commissioned — no shortcuts." },
+    { t: "Straight pricing", b: "Clear quotes upfront. No hidden fees, no surprises on invoice day." },
+    { t: "Local & reliable", b: "Revesby-based, servicing all of Sydney. We turn up when we say we will." },
+    { t: "All major brands", b: "Daikin, Mitsubishi, Fujitsu, Panasonic, LG, Hitachi & more." },
+  ];
+  return (
+    <section id="why" className="bg-secondary/40 border-y">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-cta">Why Initial Air</p>
+          <h2 className="mt-2 text-3xl font-bold md:text-4xl">A team you can actually rely on</h2>
+          <p className="mt-4 text-muted-foreground">
+            We're a small, owner-run crew that treats your home like our own. Joseph and the team
+            have built Initial Air on word-of-mouth and 5-star reviews — and we'd love to add yours next.
+          </p>
+          <Button asChild variant="cta" size="lg" className="mt-6">
+            <a href="#quote">Get My Free Quote</a>
+          </Button>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {items.map((i) => (
+            <div key={i.t} className="rounded-2xl border bg-card p-5">
+              <CheckCircle2 className="h-6 w-6 text-cta" />
+              <h3 className="mt-3 font-semibold">{i.t}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{i.b}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const REVIEWS = [
+  {
+    name: "Verified Google Review",
+    body: "Great service from the boys at Initial Air! The team diligently communicated and efficiently delivered quality results. Would highly recommend for anyone with aircon needs.",
+  },
+  {
+    name: "Verified Google Review",
+    body: "Joseph and his team were amazing, very quick, and cost effective. I highly recommend their service!",
+  },
+  {
+    name: "Verified Google Review",
+    body: "Quick installation and great service, just made it in time for the summer!",
+  },
+];
+
+function Reviews() {
+  return (
+    <section id="reviews" className="mx-auto max-w-6xl px-6 py-20">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-sm font-semibold uppercase tracking-wider text-cta">5.0 on Google</p>
+        <h2 className="mt-2 text-3xl font-bold md:text-4xl">What our customers say</h2>
+        <div className="mt-3 flex items-center justify-center gap-1">
+          {[...Array(5)].map((_, i) => <Star key={i} className="h-5 w-5 fill-cta text-cta" />)}
+          <span className="ml-2 text-sm text-muted-foreground">19 reviews</span>
+        </div>
+      </div>
+      <div className="mt-12 grid gap-5 md:grid-cols-3">
+        {REVIEWS.map((r, i) => (
+          <figure key={i} className="rounded-2xl border bg-card p-6 shadow-sm">
+            <div className="flex gap-0.5">
+              {[...Array(5)].map((_, j) => <Star key={j} className="h-4 w-4 fill-cta text-cta" />)}
+            </div>
+            <blockquote className="mt-3 text-sm leading-relaxed text-foreground">"{r.body}"</blockquote>
+            <figcaption className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{r.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  const steps = [
+    { n: "01", t: "Tell us about the job", b: "Fill the quick form or give us a call. We'll ask a few questions." },
+    { n: "02", t: "Free on-site quote", b: "We come out, measure up and recommend the best system for your space." },
+    { n: "03", t: "Clean, neat install", b: "Same-week bookings where possible. Tidy work, fully tested before we leave." },
+  ];
+  return (
+    <section className="bg-brand text-brand-foreground">
+      <div className="mx-auto max-w-6xl px-6 py-20">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-cta">How it works</p>
+          <h2 className="mt-2 text-3xl font-bold md:text-4xl">Three simple steps to comfort</h2>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {steps.map((s) => (
+            <div key={s.n} className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+              <div className="font-display text-4xl font-bold text-cta">{s.n}</div>
+              <h3 className="mt-3 text-lg font-semibold">{s.t}</h3>
+              <p className="mt-1.5 text-sm text-white/75">{s.b}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function QuoteSection() {
+  return (
+    <section id="quote" className="mx-auto max-w-6xl px-6 py-20">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-cta">Free quote</p>
+          <h2 className="mt-2 text-3xl font-bold md:text-4xl">Tell us about your job</h2>
+          <p className="mt-3 text-muted-foreground">
+            Submit the form and we'll come back to you with a no-obligation quote.
+            Prefer to chat? Give Joseph a ring directly.
+          </p>
+          <div className="mt-6 space-y-4 text-sm">
+            <a href={PHONE_HREF} className="flex items-start gap-3 rounded-xl border bg-card p-4 hover:border-cta">
+              <Phone className="mt-0.5 h-5 w-5 text-cta" />
+              <div>
+                <div className="font-semibold">{PHONE}</div>
+                <div className="text-muted-foreground">Mon–Fri · 7am–3pm</div>
+              </div>
+            </a>
+            <div className="flex items-start gap-3 rounded-xl border bg-card p-4">
+              <MapPin className="mt-0.5 h-5 w-5 text-cta" />
+              <div>
+                <div className="font-semibold">{ADDRESS}</div>
+                <div className="text-muted-foreground">Servicing all of Sydney</div>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 rounded-xl border bg-card p-4">
+              <ShieldCheck className="mt-0.5 h-5 w-5 text-cta" />
+              <div>
+                <div className="font-semibold">Licensed & insured</div>
+                <div className="text-muted-foreground">5-year workmanship warranty</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <QuoteForm />
+      </div>
+    </section>
+  );
+}
+
+const AREAS = [
+  "Revesby", "Padstow", "Bankstown", "Panania", "Picnic Point", "East Hills",
+  "Milperra", "Condell Park", "Hurstville", "Bexley", "Kogarah", "Sutherland",
+  "Liverpool", "Parramatta", "Sydney CBD", "Eastern Suburbs", "Inner West", "Northern Beaches",
+];
+
+function ServiceAreas() {
+  return (
+    <section id="areas" className="border-y bg-secondary/40">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-cta">Service areas</p>
+          <h2 className="mt-2 text-3xl font-bold md:text-4xl">Proudly servicing all of Sydney</h2>
+          <p className="mt-3 text-muted-foreground">Based in Revesby — out to your suburb fast.</p>
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          {AREAS.map((a) => (
+            <span key={a} className="rounded-full border bg-card px-3 py-1.5 text-sm text-foreground">{a}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-brand text-brand-foreground">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-white/10">
+              <Wind className="h-5 w-5" />
+            </div>
+            <span className="font-display text-lg font-bold">Initial Air Pty Ltd</span>
+          </div>
+          <p className="mt-3 text-sm text-white/75 max-w-xs">
+            Sydney's 5-star HVAC team. AC and heating installation, repair and maintenance,
+            done right the first time.
+          </p>
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white/60">Contact</h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li className="flex items-start gap-2"><Phone className="mt-0.5 h-4 w-4 text-cta" /><a href={PHONE_HREF} className="hover:text-cta">{PHONE}</a></li>
+            <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 text-cta" />{ADDRESS}</li>
+            <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 text-cta" />Mon–Fri · 7am – 3pm</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white/60">Services</h3>
+          <ul className="mt-4 grid grid-cols-2 gap-y-2 text-sm text-white/85">
+            <li>AC Install</li><li>AC Repair</li>
+            <li>AC Service</li><li>Heating Install</li>
+            <li>Heating Repair</li><li>Ducted HVAC</li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-5 text-xs text-white/60 sm:flex-row">
+          <p>© {new Date().getFullYear()} Initial Air Pty Ltd. All rights reserved.</p>
+          <p>Revesby, NSW · ABN registered & insured</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
